@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "location": "ISBT Dehradun",
+        "risk": "High"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.0322, 30.3165]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "location": "Clock Tower",
+        "risk": "Medium"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.0418, 30.3255]
+      }
+    }
+  ]
+}
