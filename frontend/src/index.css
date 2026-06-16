@@ -99,3 +99,299 @@ input {
 
   box-sizing: border-box;
 }
+.reports-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.prediction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.custom-select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #0f172a;
+  color: white;
+  border: 1px solid #1e3a8a;
+  border-radius: 8px;
+}
+
+.incident-item {
+  background: #071a33;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.high {
+  color: #ef4444;
+}
+
+.medium {
+  color: orange;
+}
+
+.low {
+  color: #22c55e;
+}
+
+.high-risk {
+  border-left: 5px solid #ef4444;
+}
+
+.medium-risk {
+  border-left: 5px solid orange;
+}
+
+.resource-table {
+  width: 100%;
+}
+
+.resource-table td {
+  padding: 12px;
+}
+
+.fake-chart {
+  font-size: 40px;
+  color: #60a5fa;
+  margin: 20px 0;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.kpi {
+  background: #08152f;
+  border: 1px solid #1e40af;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.kpi h3 {
+  color: #60a5fa;
+  margin: 0;
+}
+
+.kpi h1 {
+  margin-top: 10px;
+  font-size: 2.5rem;
+}
+
+.danger {
+  border-left: 5px solid #ef4444;
+}
+
+.warning {
+  border-left: 5px solid #f59e0b;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.resource-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.resource-table th,
+.resource-table td {
+  padding: 14px;
+  border-bottom: 1px solid #1e3a8a;
+}
+
+@media (max-width: 900px) {
+  .analytics-grid,
+  .reports-layout,
+  .prediction-grid,
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* REPORTS PAGE */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.kpi {
+  background: #08152f;
+  border: 1px solid #1e40af;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.kpi h3 {
+  color: #60a5fa;
+  margin: 0;
+}
+
+.kpi h1 {
+  margin-top: 10px;
+  font-size: 3rem;
+}
+
+.reports-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.custom-select,
+textarea,
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #0f172a;
+  color: white;
+  border: 1px solid #1e40af;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #3b82f6;
+}
+
+.incident-item {
+  background: #071a33;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.high {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+.medium {
+  color: #f59e0b;
+  font-weight: bold;
+}
+
+.low {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.kpi-card {
+  background: #08152f;
+  border: 1px solid #1e40af;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.kpi-card h3 {
+  color: #60a5fa;
+}
+
+.kpi-card h1 {
+  font-size: 3rem;
+  margin-top: 10px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+.resource-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #1e3a8a;
+}
+
+.progress {
+  height: 14px;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress div {
+  height: 100%;
+  background: #3b82f6;
+}
+
+.deployment-map {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+}
+
+.zone {
+  width: 180px;
+  height: 120px;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  font-weight: bold;
+}
+
+.green {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid #22c55e;
+}
+
+.orange {
+  background: rgba(249, 115, 22, 0.2);
+  border: 1px solid #f97316;
+}
+
+.red {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid #ef4444;
+}

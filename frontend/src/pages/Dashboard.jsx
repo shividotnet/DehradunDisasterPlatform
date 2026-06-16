@@ -1,3 +1,4 @@
+import Navbar from "../components/Navbar";
 import GISMap from "../components/GISMap";
 import Waterlogging from "../components/Waterlogging";
 import CitizenReports from "../components/CitizenReports";
@@ -11,6 +12,7 @@ import Analytics from "../components/Analytics";
 export default function Dashboard() {
   return (
     <div className="dashboard">
+      <Navbar />
       <h1 className="title">AI-GIS Disaster Intelligence Platform</h1>
 
       <p className="subtitle">Dehradun District, Uttarakhand</p>
