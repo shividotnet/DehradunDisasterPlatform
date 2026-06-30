@@ -1,37 +1,52 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export default function Navbar() {
+  const location = useLocation();
+
+  const links = [
+    { name: "Dashboard", path: "/" },
+    { name: "Reports", path: "/reports" },
+    { name: "Predictions", path: "/predictions" },
+    { name: "Resources", path: "/resources" },
+    { name: "Analytics", path: "/analytics" },
+    { name: "Command Center", path: "/command-center" },
+    { name: "Live News", path: "/live-news" },
+    { name: "Volunteer", path: "/volunteer" },
+    { name: "Simulation", path: "/simulation" },
+  ];
+
   return (
-    <nav
+    <div
       style={{
-        background: "#08152f",
-        padding: "15px",
-        borderRadius: "15px",
-        marginBottom: "20px",
         display: "flex",
-        gap: "20px",
         justifyContent: "center",
+        flexWrap: "wrap",
+        gap: "16px",
+        padding: "18px",
+        background: "#061632",
+        borderRadius: "18px",
+        marginBottom: "30px",
+        border: "1px solid #16396b",
       }}
     >
-      <Link to="/" style={{ color: "#60a5fa" }}>
-        Dashboard
-      </Link>
-
-      <Link to="/reports" style={{ color: "#60a5fa" }}>
-        Reports
-      </Link>
-
-      <Link to="/predictions" style={{ color: "#60a5fa" }}>
-        Predictions
-      </Link>
-
-      <Link to="/resources" style={{ color: "#60a5fa" }}>
-        Resources
-      </Link>
-
-      <Link to="/analytics" style={{ color: "#60a5fa" }}>
-        Analytics
-      </Link>
-    </nav>
+      {links.map((link) => (
+        <Link
+          key={link.path}
+          to={link.path}
+          style={{
+            textDecoration: "none",
+            color: location.pathname === link.path ? "#ffffff" : "#6aa9ff",
+            background:
+              location.pathname === link.path ? "#2563eb" : "transparent",
+            padding: "10px 18px",
+            borderRadius: "10px",
+            fontWeight: 600,
+            transition: "0.25s",
+          }}
+        >
+          {link.name}
+        </Link>
+      ))}
+    </div>
   );
 }

@@ -1,47 +1,53 @@
-import {
-  MapContainer,
-  TileLayer,
-  GeoJSON,
-  Marker,
-  Popup,
-  CircleMarker,
-} from "react-leaflet";
-
 import { useEffect, useState } from "react";
+import { MapContainer, TileLayer, Marker, Popup, Circle } from "react-leaflet";
 
 import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+
+const reportIcon = new L.Icon({
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/564/564619.png",
+  iconSize: [32, 32],
+});
+
+const resourceIcon = new L.Icon({
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/2967/2967350.png",
+  iconSize: [32, 32],
+});
 
 export default function GISMap() {
-  const [roads, setRoads] = useState(null);
-  const [hotspots, setHotspots] = useState(null);
-
-  const [zones, setZones] = useState([]);
-
+  const [riskZones, setRiskZones] = useState([]);
   const [resources, setResources] = useState([]);
+  const [reports, setReports] = useState([]);
 
   useEffect(() => {
-    // Roads
-    fetch("/data/dehradun_roads.geojson")
-      .then((res) => res.json())
-      .then((data) => setRoads(data));
+    loadData();
 
-    // Waterlogging
-    fetch("/data/waterlogging.geojson")
-      .then((res) => res.json())
-      .then((data) => setHotspots(data));
+    const interval = setInterval(() => {
+      loadData();
+    }, 5000);
 
-    // AI Risk Zones
-    fetch("http://127.0.0.1:8000/risk-zones")
-      .then((res) => res.json())
-      .then((data) => setZones(data));
-
-    // Resources
-    fetch("http://127.0.0.1:8000/resource-locations")
-      .then((res) => res.json())
-      .then((data) => setResources(data));
+    return () => clearInterval(interval);
   }, []);
 
-  const riskColor = (risk) => {
+  async function loadData() {
+    try {
+      const riskRes = await fetch("http://127.0.0.1:8000/risk-zones");
+
+      const resourceRes = await fetch(
+        "http://127.0.0.1:8000/resource-locations",
+      );
+
+      const reportRes = await fetch("http://127.0.0.1:8000/citizen-reports");
+
+      setRiskZones(await riskRes.json());
+      setResources(await resourceRes.json());
+      setReports(await reportRes.json());
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  const getColor = (risk) => {
     if (risk === "High") return "red";
     if (risk === "Medium") return "orange";
     return "green";
@@ -49,7 +55,7 @@ export default function GISMap() {
 
   return (
     <div className="card">
-      <h2>🗺 GIS Disaster Intelligence Map</h2>
+      <h2>🗺 AI-GIS Risk Map</h2>
 
       <MapContainer
         center={[30.3165, 78.0322]}
@@ -57,58 +63,67 @@ export default function GISMap() {
         style={{
           height: "550px",
           width: "100%",
+          borderRadius: "15px",
         }}
       >
-        {/* Base Map */}
-        <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+        <TileLayer
+          attribution="OpenStreetMap"
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
 
-        {/* Roads */}
-        {roads && <GeoJSON data={roads} />}
-
-        {/* Waterlogging Hotspots */}
-        {hotspots &&
-          hotspots.features.map((spot, index) => (
-            <Marker
-              key={index}
-              position={[
-                spot.geometry.coordinates[1],
-                spot.geometry.coordinates[0],
-              ]}
-            >
+        {/* Risk Zones */}
+        {riskZones.map((zone, index) => (
+          <div key={index}>
+            <Marker position={[zone.lat, zone.lon]}>
               <Popup>
-                <strong>{spot.properties.location}</strong>
+                <strong>{zone.name}</strong>
                 <br />
-                Waterlogging Risk: {spot.properties.risk}
+                Risk Level: {zone.risk}
               </Popup>
             </Marker>
-          ))}
 
-        {/* AI Risk Zones */}
-        {zones.map((zone, index) => (
-          <CircleMarker
-            key={index}
-            center={[zone.lat, zone.lon]}
-            radius={25}
-            pathOptions={{
-              color: riskColor(zone.risk),
-              fillColor: riskColor(zone.risk),
-              fillOpacity: 1,
-            }}
-          >
-            <Popup>
-              <strong>{zone.name}</strong>
-              <br />
-              Risk Level: {zone.risk}
-            </Popup>
-          </CircleMarker>
+            <Circle
+              center={[zone.lat, zone.lon]}
+              radius={600}
+              pathOptions={{
+                color: getColor(zone.risk),
+                fillOpacity: 0.25,
+              }}
+            />
+          </div>
         ))}
 
         {/* Resources */}
         {resources.map((resource, index) => (
-          <Marker key={index} position={[resource.lat, resource.lon]}>
+          <Marker
+            icon={resourceIcon}
+            key={index}
+            position={[resource.lat, resource.lon]}
+          >
             <Popup>🚑 {resource.name}</Popup>
           </Marker>
         ))}
+
+        {/* Citizen Reports */}
+        {reports.map((report, index) => {
+          if (!report.lat || !report.lon) return null;
+
+          return (
+            <Marker
+              icon={reportIcon}
+              key={index}
+              position={[report.lat, report.lon]}
+            >
+              <Popup>
+                <strong>📢 {report.location}</strong>
+                <br />
+                {report.report}
+                <br />
+                Severity: {report.severity}
+              </Popup>
+            </Marker>
+          );
+        })}
       </MapContainer>
     </div>
   );
